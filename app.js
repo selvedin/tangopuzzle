@@ -55,7 +55,7 @@ new Vue({
   computed: {
     gridStyle() {
       return {
-        gridTemplateColumns: `repeat(${this.currentPuzzle.gridWidth}, minmax(100px, 1fr))`
+        gridTemplateColumns: `repeat(${this.currentPuzzle.gridWidth}, minmax(50px, 1fr))`
       };
     },
     statusMessage() {
@@ -76,7 +76,8 @@ new Vue({
       let index = 0;
       for (let row = 1; row <= puzzle.gridHeight; row += 1) {
         for (let col = 1; col <= puzzle.gridWidth; col += 1) {
-          cells.push({ index: index++, coord: `${col},${row}`, x: col, y: row, piece: null });
+          const symbol = (row + col) % 2 === 0 ? '☀︎' : '☾';
+          cells.push({ index: index++, coord: `${col},${row}`, x: col, y: row, symbol, piece: null });
         }
       }
       this.currentPuzzle = { ...puzzle, cells };

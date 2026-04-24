@@ -8,11 +8,6 @@
 </head>
 <body>
   <div id="app" class="app-shell">
-    <header class="app-header">
-      <h1>Tango Logic Puzzle</h1>
-      <p>Place the dancers on the floor and satisfy every clue to solve the puzzle.</p>
-    </header>
-
     <main class="app-main">
       <section class="panel puzzle-panel">
         <div class="panel-header">
@@ -31,7 +26,7 @@
             :class="cellClass(cell)"
             @click="handleCellClick(cell)"
           >
-            <div class="cell-coord">{{ cell.coord }}</div>
+            <div v-if="!cell.piece" class="cell-symbol">{{ cell.symbol }}</div>
             <div v-if="cell.piece" class="piece-card" :class="cell.piece.type">
               <strong>{{ cell.piece.name }}</strong>
               <span>{{ cell.piece.role }}</span>
