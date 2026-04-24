@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tango Puzzle</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="app-header">
+      <h1>Tango Logic Puzzle</h1>
+      <p>Place the dancers on the floor and satisfy every clue to solve the puzzle.</p>
+    </header>
+
+    <main class="app-main">
+      <section class="panel puzzle-panel">
+        <div class="panel-header">
+          <h2>Dance Floor</h2>
+          <div class="panel-controls">
+            <button @click="resetPuzzle">Reset</button>
+            <button @click="validateSolution">Validate</button>
+          </div>
+        </div>
+
+        <div class="grid" :style="gridStyle">
+          <div
+            v-for="cell in currentPuzzle.cells"
+            :key="cell.index"
+            class="grid-cell"
+            :class="cellClass(cell)"
+            @click="handleCellClick(cell)"
+          >
+            <div class="cell-coord">{{ cell.coord }}</div>
+            <div v-if="cell.piece" class="piece-card" :class="cell.piece.type">
+              <strong>{{ cell.piece.name }}</strong>
+              <span>{{ cell.piece.role }}</span>
+              <span v-if="cell.piece.orientation">{{ cell.piece.orientation }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel info-panel">
+        <div class="panel-section">
+          <h2>Clues</h2>
+          <ul class="clue-list">
+            <li v-for="(clue, index) in currentPuzzle.clues" :key="index" :class="clueClass(clue)">
+              {{ clue.text }}
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel-section">
+          <h2>Pieces</h2>
+          <div class="piece-inventory">
+            <button
+              v-for="piece in currentPuzzle.pieces"
+              :key="piece.id"
+              :class="['inventory-item', { selected: selectedPiece && selectedPiece.id === piece.id, placed: piece.position !== null }]"
+              @click="selectPiece(piece)"
+            >
+              <strong>{{ piece.name }}</strong>
+              <span>{{ piece.role }}</span>
+              <span v-if="piece.position">Placed</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2>Status</h2>
+          <div class="status-box">
+            <p><strong>Selected piece:</strong> {{ selectedPiece ? selectedPiece.name : 'None' }}</p>
+            <p>Use the piece buttons, then click a floor cell to place or move it.</p>
+            <p class="status-text" :class="{ solved: solved }">{{ statusMessage }}</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

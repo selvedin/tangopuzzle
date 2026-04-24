@@ -1,0 +1,234 @@
+:root {
+  --bg: #111827;
+  --panel: #1f2937;
+  --panel-alt: #111827;
+  --surface: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #ec4899;
+  --accent-soft: #f9a8d4;
+  --border: rgba(255, 255, 255, 0.08);
+  --success: #22c55e;
+  --error: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, rgba(236, 72, 153, 0.18), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.16), transparent 18%),
+    linear-gradient(180deg, #0f172a 0%, #111827 100%);
+  color: var(--text);
+}
+
+button {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(236, 72, 153, 0.6);
+}
+
+button:focus {
+  outline: 2px solid rgba(236, 72, 153, 0.4);
+  outline-offset: 2px;
+}
+
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.app-header p {
+  margin: 0.75rem auto 0;
+  max-width: 640px;
+  color: var(--muted);
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: 1.5fr 0.9fr;
+  gap: 1.5rem;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.25);
+}
+
+.panel-header,
+.panel-section {
+  margin-bottom: 1.5rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.panel-header h2,
+.panel-section h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.panel-controls button {
+  margin-left: 0.5rem;
+}
+
+.grid {
+  display: grid;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.grid-cell {
+  min-height: 100px;
+  min-width: 100px;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  position: relative;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+}
+
+.grid-cell:hover {
+  transform: translateY(-2px);
+  border-color: rgba(236, 72, 153, 0.5);
+}
+
+.grid-cell.selected {
+  background: rgba(236, 72, 153, 0.12);
+  border-color: rgba(236, 72, 153, 0.8);
+}
+
+.grid-cell.invalid {
+  border-color: rgba(248, 113, 113, 0.9);
+  background: rgba(248, 113, 113, 0.08);
+}
+
+.cell-coord {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.piece-card {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.8rem;
+  background: rgba(30, 41, 59, 0.9);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.piece-card.lead {
+  border-color: rgba(14, 165, 233, 0.7);
+}
+
+.piece-card.follow {
+  border-color: rgba(251, 146, 60, 0.7);
+}
+
+.inventory-item {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 0.75rem;
+}
+
+.inventory-item.selected {
+  background: rgba(236, 72, 153, 0.14);
+  border-color: rgba(236, 72, 153, 0.8);
+}
+
+.inventory-item.placed {
+  opacity: 0.7;
+}
+
+.piece-inventory {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.clue-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.clue-list li {
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.clue-list li.valid {
+  border-color: rgba(34, 197, 94, 0.65);
+}
+
+.clue-list li.invalid {
+  border-color: rgba(248, 113, 113, 0.75);
+}
+
+.status-box {
+  display: grid;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.status-text {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+}
+
+.status-text.solved {
+  color: var(--success);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+}
+
+@media (max-width: 950px) {
+  .app-main {
+    grid-template-columns: 1fr;
+  }
+}
